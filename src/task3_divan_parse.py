@@ -28,3 +28,24 @@ with open('prices.csv', mode='w', newline='', encoding='utf-8') as file:
     # Закрытие драйвера
     driver.quit()
 
+def clean_price(price: str) -> int:
+    price = price.strip()
+    if not price:
+        raise ValueError("пустая строка")
+    return int(price.replace('"', '').replace(' ', ''))
+
+input_file = 'prices.csv'
+output_file = 'cleaned_prices.csv'
+
+with open(input_file, mode='r', encoding='utf-8') as infile, \
+     open(output_file, mode='w', newline='', encoding='utf-8') as outfile:
+    reader = csv.reader(infile)
+    writer = csv.writer(outfile)
+
+    header = next(reader)
+    writer.writerow(header)
+
+    for row in reader:
+        if not row or row[0].strip() in ("", '""'):
+            continue
+        writer.writerow([clean_price(row[0])])
