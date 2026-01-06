@@ -49,3 +49,14 @@ with open(input_file, mode='r', encoding='utf-8') as infile, \
         if not row or row[0].strip() in ("", '""'):
             continue
         writer.writerow([clean_price(row[0])])
+
+data = pd.read_csv('cleaned_prices.csv')
+prices = data['Price']
+
+print('Средняя цена на диваны:', prices.mean())
+
+plt.hist(prices, bins=10, edgecolor='black')
+plt.title('Гистограмма цен на диваны')
+plt.xlabel('Цена')
+plt.ylabel('Частота')
+plt.show()
